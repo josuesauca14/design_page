@@ -1,0 +1,162 @@
+/* Custom visual layer: subtle falling buds/leaves behind menu content */
+:root {
+  --buds-layer-z: 0;
+  --buds-opacity: 0.30;
+  --buds-size-min: 24px;
+  --buds-size-max: 42px;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+#buds-rain-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--buds-layer-z);
+  overflow: hidden;
+}
+
+.bud-drop {
+  position: absolute;
+  top: -40px;
+  width: calc(var(--bud-size, 20px) * 1.5);
+  height: var(--bud-size, 20px);
+  background-image: url("./cogollo.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  opacity: var(--bud-opacity, var(--buds-opacity));
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+  user-select: none;
+  will-change: transform, opacity;
+  animation-name: buds-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes buds-fall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--bud-opacity, var(--buds-opacity));
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(calc(var(--rot, 0deg) + 360deg));
+    opacity: 0;
+  }
+}
+
+/* Keep theme non-intrusive: do not override page layout positioning */
+
+.powered-by-footer {
+  margin-top: 32px;
+  padding: 28px 16px 38px;
+  text-align: center;
+  color: #8b9099;
+}
+
+.powered-by-footer .powered-by-label {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 8px;
+}
+
+.powered-by-footer .powered-by-logo {
+  display: inline-block;
+  width: 150px;
+  height: 56px;
+  color: #9aa1ac;
+}
+
+.powered-by-footer .powered-by-logo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.powered-by-footer .powered-by-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.buds-control-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  width: 210px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #d8dee8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  font-family: "Manrope", sans-serif;
+  color: #2c3441;
+}
+
+.buds-control-panel .buds-control-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.buds-control-panel .buds-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.buds-control-panel .buds-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2f8c3f;
+}
+
+.buds-control-panel .buds-row {
+  margin: 8px 0;
+}
+
+.buds-control-panel label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.buds-control-panel input[type="range"] {
+  width: 100%;
+  accent-color: #1bb34b;
+}
+
+@media (max-width: 768px) {
+  .buds-control-panel {
+    right: 10px;
+    bottom: 10px;
+    width: 188px;
+  }
+
+  #custom-menu-chip-row {
+    margin-top: 6px;
+    padding: 0 10px;
+  }
+
+  #custom-menu-chip-row .menu-chip-btn {
+    min-width: 82px;
+    height: 38px;
+    font-size: 20px;
+    border-radius: 12px;
+  }
+}
